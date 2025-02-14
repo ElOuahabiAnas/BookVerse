@@ -1,0 +1,157 @@
+{
+  "books": [
+    {
+      "id": "1",
+      "title": "The Great Gatsby",
+      "author": "F. Scott Fitzgerald",
+      "price": 9.99,
+      "cover": "https://st.depositphotos.com/2001755/3622/i/450/depositphotos_36220949-stock-photo-beautiful-landscape.jpg",
+      "category": "Classic"
+    },
+    {
+      "id": "2",
+      "title": "To Kill a Mockingbird",
+      "author": "Harper Lee",
+      "price": 12.99,
+      "cover": "https://st2.depositphotos.com/1811695/7804/i/450/depositphotos_78045640-stock-photo-silhouetted-seagull-flying-at-colorful.jpg",
+      "category": "Fiction"
+    },
+    {
+      "id": "3",
+      "title": "1984",
+      "author": "George Orwell",
+      "price": 10.99,
+      "cover": "https://images.unsplash.com/photo-1622550105129-02c04a85a5f3?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cGhvdG9ncmFwaGVyfGVufDB8fDB8fHww",
+      "category": "Science Fiction"
+    }
+  ],
+  "comments": [
+    {
+      "id": "1",
+      "bookId": "1",
+      "userId": "1",
+      "content": "This is a great book!",
+      "createdAt": "2024-12-29T10:00:00Z"
+    },
+    {
+      "id": "1",
+      "bookId": "1",
+      "userId": "2",
+      "content": "Very insightful.",
+      "createdAt": "2024-12-29T11:00:00Z"
+    },
+    {
+      "id": "2018",
+      "bookId": "1",
+      "userId": "1",
+      "content": "nice book",
+      "createdAt": "2024-12-29T18:27:20.717Z"
+    },
+    {
+      "id": "0f5c",
+      "bookId": "1",
+      "userId": "1",
+      "content": "blabla",
+      "createdAt": "2024-12-31T09:46:20.094Z"
+    },
+    {
+      "id": "524c",
+      "bookId": "1",
+      "userId": 1,
+      "content": "htztztaa\n",
+      "createdAt": "2024-12-31T18:55:45.195Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "name": "User 1",
+      "avatar": "/avatars/user1.png"
+    },
+    {
+      "id": "2",
+      "name": "User 2",
+      "avatar": "/avatars/user2.png"
+    }
+  ],
+  "user": {
+    "id": "1",
+    "name": "John Doe",
+    "email": "john@example.com",
+    "avatar": "/placeholder.svg",
+    "address": "123 Book St, Reading City, 12345",
+    "phone": "+1 (234) 567-8901"
+  },
+  "favorites": [
+    {
+      "id": "4",
+      "title": "The Great Gatsby",
+      "author": "F. Scott Fitzgerald",
+      "price": 9.99,
+      "cover": "https://st.depositphotos.com/2001755/3622/i/450/depositphotos_36220949-stock-photo-beautiful-landscape.jpg",
+      "category": "Classic"
+    },
+    {
+      "id": "3",
+      "title": "1984",
+      "author": "George Orwell",
+      "price": 10.99,
+      "cover": "https://st2.depositphotos.com/1811695/7804/i/450/depositphotos_78045640-stock-photo-silhouetted-seagull-flying-at-colorful.jpg",
+      "category": "Science Fiction"
+    }
+  ],
+  "categories": [
+    "Classic",
+    "Fiction",
+    "Science Fiction",
+    "Technology",
+    "Science",
+    "Health"
+  ],
+  "notifications": [
+    {
+      "id": "1",
+      "title": "Welcome!",
+      "message": "Thank you for joining BookVerse.",
+      "read": true
+    },
+    {
+      "id": "2",
+      "title": "New Book Added",
+      "message": "A new book has been added to the Fiction category.",
+      "read": false
+    },
+    {
+      "id": "3",
+      "title": "Sale Alert",
+      "message": "Check out our latest discounts on Classics!",
+      "read": true
+    }
+  ],
+  "articles": [
+    {
+      "id": "1",
+      "title": "Artificial Intelligence",
+      "author": "Jane Smith",
+      "price": 5.99,
+      "cover": "https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.earlychildhoodaustralia.org.au%2Fkey-topics-free-every-child-magazine-articles%2F&psig=AOvVaw16Isfkmcun0W6s3N3_M34j&ust=1735756885396000&source=images&cd=vfe&opi=89978449&ved=0CBQQjRxqFwoTCLictczU0ooDFQAAAAAdAAAAABAR",
+      "category": "Technology"
+    },
+    {
+      "id": "2",
+      "title": "Space Exploration",
+      "author": "John Doe",
+      "price": 6.99,
+      "cover": "https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.techwalls.com%2Fuse-correct-article-formatting%2F&psig=AOvVaw16Isfkmcun0W6s3N3_M34j&ust=1735756885396000&source=images&cd=vfe&opi=89978449&ved=0CBQQjRxqFwoTCLictczU0ooDFQAAAAAdAAAAABAv",
+      "category": "Science"
+    },
+    {
+      "id": "3",
+      "title": "Health and Nutrition",
+      "author": "Emily Johnson",
+      "price": 4.99,
+      "cover": "https://www.google.com/url?sa=i&url=https%3A%2F%2Fcoronatodays.com%2Fhow-to-write-a-magazine-article-my-english-blog%2F&psig=AOvVaw16Isfkmcun0W6s3N3_M34j&ust=1735756885396000&source=images&cd=vfe&opi=89978449&ved=0CBQQjRxqFwoTCLictczU0ooDFQAAAAAdAAAAABAn",
+      "category": "Health"
+    }
+  ]
+}
