@@ -36,7 +36,7 @@ def create_book(request):
         couverture_path = request.FILES.get('couverture_path')  # Image for physical edition
         est_disponible = request.POST.get('est_disponible', False)
         utilisateur_id = request.POST.get('utilisateur_id')
-
+        type = request.POST.get('type')
         serialized_book = {}
         book_physique = None
         book_numerique = None
@@ -46,7 +46,8 @@ def create_book(request):
             couverture_path=couverture_path,
             auteur=auteur,
             est_disponible=est_disponible,
-            utilisateur_id=utilisateur_id
+            utilisateur_id=utilisateur_id,
+            type=type,
         )
         dest_path = f"media/images/book_{livre.id}/"
         serialized_book.update(livre.to_dict())
@@ -68,7 +69,8 @@ def create_book(request):
                 prix_emprunt_par_jour=physical_data.get('prix_emprunt_par_jour', 0),
                 taux_amende=physical_data.get('taux_amende', 0),
                 vendus=physical_data.get('vendus', 0),
-                empruntes=physical_data.get('empruntes', 0)
+                empruntes=physical_data.get('empruntes', 0),
+                type = type
             )
             # if couverture_path:
             #     # Delete the old file before saving the new one
@@ -89,14 +91,15 @@ def create_book(request):
                 est_disponible=est_disponible,
                 utilisateur_id=utilisateur_id,
                 path_livre_pdf=file_path,
-                prix_vente=digital_data.get('prix_vente', 0)
+                prix_vente=digital_data.get('prix_vente', 0),
+                type=type
             )
             # if couverture_path:
             #     # Delete the old file before saving the new one
             #     if livre.couverture_path == book_numerique.couverture_path:
             #         book_physique.couverture_path.delete(save=False)
             #     book_numerique.save()
-
+            book_numerique.sauvegarder_mots_cles()
         # Check if at least one edition is provided
         if not book_physique and not book_numerique:
             return JsonResponse({'message': 'No Book Version is provided'}, status=400)
@@ -152,6 +155,45 @@ def get_all_books(request):
         serialized_books.append(book_dict)
 
     return JsonResponse({'results': serialized_books}, status=200)
+
+@require_GET
+def get_all_articles(request):
+    """
+    Retrieve all books with their editions and pagination.
+    """
+    books = Livre.objects.filter(type='article')
+
+    serialized_books = []
+
+    for book in books:
+        # Convert the book to a dictionary
+        book_dict = book.to_dict()
+
+        # Récupérer la catégorie du livre (une seule si relation est Many-to-Many avec une seule association)
+        category = LivreCategory.objects.filter(livre=book).select_related('category').first()
+        book_dict['categorie'] = category.category.nom if category else None
+
+        # Vérification de l'édition physique
+        physical_book = LivrePhysique.objects.filter(livre_ptr=book).first()
+        if physical_book:
+            book_dict['prix_physique'] = str(physical_book.prix_vente)
+            book_dict['stock_physique'] = physical_book.stock_vente
+        else:
+            book_dict['prix_physique'] = None
+            book_dict['stock_physique'] = 0
+
+        # Vérification de l'édition numérique
+        digital_book = LivreNumerique.objects.filter(livre_ptr=book).first()
+        if digital_book:
+            book_dict['prix_numerique'] = str(digital_book.prix_vente)
+        else:
+            book_dict['prix_numerique'] = None
+
+        # Ajouter le livre sérialisé à la liste
+        serialized_books.append(book_dict)
+
+    return JsonResponse({'results': serialized_books}, status=200)
+
 
 @require_GET
 def get_book_by_id(request, book_id):
