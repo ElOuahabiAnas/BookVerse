@@ -8,6 +8,9 @@ from livre.models import Livre, LivrePhysique, LivreNumerique
 from transaction.models import Transaction, Facture, TransactionEmprunt
 from utilisateur.models import Utilisateur
 from notification.Controller import *
+from transaction.models import Transaction
+from livre.models import Livre
+
 def show_all_transactions_of_user(request):
     user_id = request.user.id
     # user_id = 2
@@ -32,6 +35,29 @@ def show_all_buying_transactions_of_user(request):
         Transaction.serialize_to_json(transactions),
         safe=False, status=200
     )
+
+
+
+
+def show_all_purchased_books(request):
+    """ Récupérer tous les livres et articles achetés par l'utilisateur connecté """
+    user_id = request.user.id
+    transactions = Transaction.objects.filter(utilisateur_id=user_id, type='achat').select_related('livre')
+
+    purchased_books = [
+        {
+            "id": transaction.livre.id,
+            "titre": transaction.livre.titre,
+            "couverture_path": transaction.livre.couverture_path.url if transaction.livre.couverture_path else None,
+            "type_livre": transaction.type_livre,  # Physique ou numérique
+            "montant": str(transaction.montant),
+            "date_achat": transaction.date.strftime('%Y-%m-%d %H:%M:%S')
+        }
+        for transaction in transactions
+    ]
+
+    return JsonResponse({"results": purchased_books}, status=200)
+
 
 def show_all_related_transactions_of_user_books(request):
     user_id = request.user.id

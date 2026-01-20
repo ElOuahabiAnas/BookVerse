@@ -11,5 +11,9 @@ urlpatterns = [
     path('acheter/livre/numerique/<int:book_id>/', buy_numeric_book, name='buy_numeric_book'),
     path('emprunter/livre/physique/<int:book_id>/<int:days>/', borrow_book, name='borrow_book'),
     path('retourner/livre/physique/<int:book_id>/', return_book, name='return_book'),
+
+
+    path('mes-achats/', show_all_purchased_books, name='show_all_purchased_books'),
+
 ]
 
